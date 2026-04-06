@@ -14,7 +14,7 @@ Phases: 0 of 5 complete
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Three-Layer Wiring | TBD | Not started | - |
+| 1 | Three-Layer Wiring | 4 | In progress | - |
 | 2 | Executor Adaptation | TBD | Not started | - |
 | 3 | HumanInput | TBD | Not started | - |
 | 4 | State Persistence | TBD | Not started | - |
