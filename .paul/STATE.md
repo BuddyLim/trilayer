@@ -5,19 +5,19 @@
 See: .paul/PROJECT.md (updated 2026-04-06)
 
 **Core value:** Produces a GraphMutation log that reveals exactly where declarative graph structure breaks down and imperative runtime judgment takes over.
-**Current focus:** Project initialized — ready for Phase 1 planning
+**Current focus:** Phase 1 in progress — 01-02 complete, ready for 01-03 (Executor + Node Agents)
 
 ## Current Position
 
 Milestone: v0.1 Research Pipeline
-Phase: 1 of 5 (Three-Layer Wiring) — Planning
-Plan: 01-01 created, awaiting approval
+Phase: 1 of 5 (Three-Layer Wiring) — In Progress
+Plan: 01-02 complete
 Status: Ready for next PLAN
-Last activity: 2026-04-06 — Unified 01-01 (2 tasks, 2 PASS, 2 auto-fixed)
+Last activity: 2026-04-06 — Unified 01-02 (2 tasks, 3 PASS, 0 deviations)
 
 Progress:
 - Milestone: [░░░░░░░░░░] 0%
-- Phase 1: [██░░░░░░░░] 25%
+- Phase 1: [████░░░░░░] 50%
 
 ## Loop Position
 
@@ -36,6 +36,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | GraphSpec immutable; Executor works on mutable ExecutionGraph clone | Init | Shapes Phase 1 data model |
 | Typed edge payloads — Planner declares all data flows | Init | Executor must wire edges explicitly when mutating |
 | Executor IS pydantic-graph runtime, extended | Init | No separate orchestrator layer needed |
+| pydantic-graph is static (type-time definitions); ExecutionGraph stays pure Pydantic BaseModel | 01-02 | Phase 2 mutations are plain list operations on ExecutionGraph; no pydantic-graph Graph class |
+| Planner node IDs are stable strings ("search", "extract", "summarize") | 01-02 | Executor dispatches by node.id string key |
 | Adaptation: LLM judgment primary, threshold fast-path | Init | Phase 2 implementation approach |
 | GraphMutation.reason is structured enum | Init | Phase 2 schema |
 
@@ -43,7 +45,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 | Issue | Origin | Effort | Revisit |
 |-------|--------|--------|---------|
-| pydantic-graph mutable clone pattern unvalidated | Init | S | Phase 1 spike (01-01) |
+| ~~pydantic-graph mutable clone pattern unvalidated~~ | Init | S | **Resolved 01-02**: pydantic-graph is static; ExecutionGraph as pure Pydantic BaseModel is correct approach |
 | pydantic-ai subagent composition pattern unvalidated | Init | S | Phase 1 spike (01-01) |
 
 ### Blockers/Concerns
@@ -52,9 +54,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-06
-Stopped at: Plan 01-01 created
-Next action: Run /paul:plan for Phase 1 Plan 02 (Planner + ExecutionGraph)
-Resume file: .paul/phases/01-three-layer-wiring/01-01-SUMMARY.md
+Stopped at: Plan 01-02 unified
+Next action: Run /paul:plan for Phase 1 Plan 03 (Executor + Node Agents)
+Resume file: .paul/phases/01-three-layer-wiring/01-02-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*
