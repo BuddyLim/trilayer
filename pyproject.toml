@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trilayer"
+version = "0.0.1"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic-ai",
+    "anthropic",
+    "pydantic-graph",
+    "sqlmodel",
+    "typer",
+    "rich",
+    "python-dotenv",
+    "arxiv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "anyio",
+]
+
+[project.scripts]
+trilayer = "trilayer.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trilayer"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
