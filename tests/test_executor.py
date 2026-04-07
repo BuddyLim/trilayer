@@ -4,6 +4,7 @@ import pytest
 
 from trilayer.agents import extract_agent, search_agent, summarize_agent
 from trilayer.executor import Executor
+from trilayer.executor.adaptation import AdaptationTrigger
 from trilayer.models.execution import NodeExecutionStatus, RunStatus
 
 
@@ -12,6 +13,16 @@ def make_agent_result(output):
     r = MagicMock()
     r.output = output
     return r
+
+
+@pytest.fixture(autouse=True)
+def no_adaptation(monkeypatch):
+    """Prevent real AdaptationTrigger LLM calls in existing executor tests."""
+    monkeypatch.setattr(
+        AdaptationTrigger,
+        "evaluate",
+        AsyncMock(return_value=None),
+    )
 
 
 @pytest.fixture
@@ -44,19 +55,19 @@ class TestExecutorDispatch:
 
 class TestExecutorLinearWalk:
     async def test_three_node_executions_returned(self, spec, patched_agents):
-        run, executions = await Executor().run(spec)
+        run, executions, _ = await Executor().run(spec)
         assert len(executions) == 3
 
     async def test_nodes_execute_in_order(self, spec, patched_agents):
-        _, executions = await Executor().run(spec)
+        _, executions, _ = await Executor().run(spec)
         assert [ne.node_id for ne in executions] == ["search", "extract", "summarize"]
 
     async def test_run_status_completed(self, spec, patched_agents):
-        run, _ = await Executor().run(spec)
+        run, _, _ = await Executor().run(spec)
         assert run.status == RunStatus.COMPLETED
 
     async def test_run_links_to_spec(self, spec, patched_agents):
-        run, _ = await Executor().run(spec)
+        run, _, _ = await Executor().run(spec)
         assert run.spec_id == spec.id
 
 
@@ -82,14 +93,14 @@ class TestExecutorOutputChaining:
 
 class TestExecutorNodeExecutionRecords:
     async def test_all_executions_completed(self, spec, patched_agents):
-        _, executions = await Executor().run(spec)
+        _, executions, _ = await Executor().run(spec)
         assert all(ne.status == NodeExecutionStatus.COMPLETED for ne in executions)
 
     async def test_executions_have_input_and_output(self, spec, patched_agents):
-        _, executions = await Executor().run(spec)
+        _, executions, _ = await Executor().run(spec)
         assert all(ne.input is not None for ne in executions)
         assert all(ne.output is not None for ne in executions)
 
     async def test_executions_link_to_run(self, spec, patched_agents):
-        run, executions = await Executor().run(spec)
+        run, executions, _ = await Executor().run(spec)
         assert all(ne.run_id == run.id for ne in executions)
