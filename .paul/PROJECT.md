@@ -13,9 +13,9 @@ Produces a GraphMutation log that reveals exactly where declarative graph struct
 | Attribute | Value |
 |-----------|-------|
 | Type | Application |
-| Version | 0.0.0 |
-| Status | Initializing |
-| Last Updated | 2026-04-06 |
+| Version | 0.0.1 |
+| Status | Active |
+| Last Updated | 2026-04-07 |
 
 ## Requirements
 
@@ -28,13 +28,13 @@ Produces a GraphMutation log that reveals exactly where declarative graph struct
 - GraphMutation log captures every Executor deviation with structured enum reason and before/after snapshots
 
 ### Validated (Shipped)
-None yet.
+- ✓ Phase 1: Three-Layer Wiring — `trilayer run <topic>` produces arXiv-backed research summary via Planner → Executor → Node Agents — 2026-04-07
 
 ### Active (In Progress)
 None yet.
 
 ### Planned (Next)
-- Phase 1: Three-Layer Wiring — Planner → GraphSpec → Executor (linear walk) → AgentNode (arXiv search + summarize)
+- Phase 2: Executor Adaptation — detect weak output, insert nodes, log GraphMutation
 - Phase 2: Executor Adaptation — detect weak output, insert nodes, log GraphMutation
 - Phase 3: HumanInput — blocking clarification, terminal resume
 - Phase 4: State Persistence — SQLite, cross-process resume
@@ -90,12 +90,16 @@ None yet.
 | Executor is pydantic-graph's runtime, extended | Not a separate orchestrator; pydantic-ai handles LLM inference within Node Agents | 2026-04-06 | Active |
 | Adaptation trigger: LLM judgment primary, threshold fallback | Fast-path threshold fires first; LLM judgment invoked when threshold alone is insufficient | 2026-04-06 | Active |
 | arXiv as primary integration | Free, no auth, stable Python library | 2026-04-06 | Active |
+| pydantic-ai 1.77+ uses `output_type=` not `result_type=` | API renamed in 1.77; all agent definitions must use output_type= | 2026-04-07 | Active |
+| ANTHROPIC_API_KEY checked at Agent() construction time | pydantic-ai instantiates AnthropicProvider at Agent(), not at .run(); tests must set dummy key before imports | 2026-04-07 | Active |
+| Lazy imports inside CLI command body | Defers agent construction to command invocation; `trilayer --help` works without API key | 2026-04-07 | Active |
+| pydantic-graph is static; ExecutionGraph is pure Pydantic BaseModel | Phase 2 mutations are plain list operations on ExecutionGraph; no pydantic-graph Graph class | 2026-04-07 | Active |
 
 ## Success Metrics
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Phase 1: arXiv search + summarize end-to-end | Working `trilayer run <topic>` with real output | - | Not started |
+| Phase 1: arXiv search + summarize end-to-end | Working `trilayer run <topic>` with real output | Shipped 2026-04-07 | Complete |
 | Phase 2: GraphMutation log correctness | before/after diffs accurate; at least one mutation triggered on vague topic | - | Not started |
 | Phase 3: HumanInput resume | Ambiguous topic blocks, user responds, run continues correctly | - | Not started |
 | Phase 4: Cross-process resume | Kill at HumanInput pause, restart, resume — output correct | - | Not started |
@@ -116,4 +120,4 @@ None yet.
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-04-06*
+*Last updated: 2026-04-07 after Phase 1*

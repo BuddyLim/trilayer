@@ -8,10 +8,12 @@ from pydantic import BaseModel
 from pydantic_ai import Agent
 from pydantic_ai.tools import RunContext
 
-MODEL = os.getenv("TRILAYER_MODEL", "anthropic:claude-3-5-sonnet-latest")
+
+MODEL = os.getenv("TRILAYER_MODEL", "anthropic:claude-sonnet-4-6")
 
 
 # --- Output models ---
+
 
 class Paper(BaseModel):
     id: str
@@ -46,7 +48,7 @@ class SummarizeResult(BaseModel):
 # --- Agents ---
 
 search_agent: Agent[None, SearchResult] = Agent(  # type: ignore[type-arg]
-    model=MODEL,
+    model="anthropic:claude-sonnet-4-6",
     output_type=SearchResult,
     system_prompt=(
         "You are a research assistant specializing in academic literature. "
@@ -66,13 +68,15 @@ async def arxiv_search(ctx: RunContext[None], query: str, max_results: int = 5) 
     )
     papers = []
     for result in client.results(search):
-        papers.append({
-            "id": result.entry_id,
-            "title": result.title,
-            "authors": [a.name for a in result.authors[:3]],
-            "summary": result.summary[:500],
-            "pdf_url": result.pdf_url,
-        })
+        papers.append(
+            {
+                "id": result.entry_id,
+                "title": result.title,
+                "authors": [a.name for a in result.authors[:3]],
+                "summary": result.summary[:500],
+                "pdf_url": result.pdf_url,
+            }
+        )
     return json.dumps(papers)
 
 

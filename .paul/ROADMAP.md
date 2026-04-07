@@ -7,14 +7,14 @@ TriLayer builds in five phases, each independently testable. Phase 1 proves the 
 ## Current Milestone
 
 **v0.1 Research Pipeline** (v0.1.0)
-Status: Not started
-Phases: 0 of 5 complete
+Status: In progress
+Phases: 1 of 5 complete
 
 ## Phases
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Three-Layer Wiring | 4 | In progress | - |
+| 1 | Three-Layer Wiring | 4 | ✅ Complete | 2026-04-07 |
 | 2 | Executor Adaptation | TBD | Not started | - |
 | 3 | HumanInput | TBD | Not started | - |
 | 4 | State Persistence | TBD | Not started | - |
@@ -39,10 +39,10 @@ Phases: 0 of 5 complete
 - Basic `trilayer run <topic>` command with terminal output
 
 **Plans:**
-- [ ] 01-01: Project scaffolding and typed schema definitions
-- [ ] 01-02: Planner + ExecutionGraph
-- [ ] 01-03: Executor (linear walk) + Node Agents
-- [ ] 01-04: CLI wiring and end-to-end test
+- [x] 01-01: Project scaffolding and typed schema definitions
+- [x] 01-02: Planner + ExecutionGraph
+- [x] 01-03: Executor (linear walk) + Node Agents
+- [x] 01-04: CLI wiring and end-to-end test
 
 ### Phase 2: Executor Adaptation
 
