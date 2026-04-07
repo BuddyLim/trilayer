@@ -32,6 +32,7 @@ class EdgeSpec(BaseModel):
 class GraphSpec(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
     topic: str
+    persona: str | None = None
     nodes: list[NodeSpec] = Field(default_factory=list)
     edges: list[EdgeSpec] = Field(default_factory=list)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

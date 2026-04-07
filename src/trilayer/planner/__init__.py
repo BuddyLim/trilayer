@@ -7,6 +7,7 @@ class Planner:
     """Deterministic planner for Phase 1.
 
     Produces a fixed 3-node GraphSpec (Search → Extract → Summarize) for any topic.
+    Persona detection and prompt crafting are handled by craft_node_prompts() in agents.
     LLM-driven planning is deferred to Phase 2+.
     """
 
