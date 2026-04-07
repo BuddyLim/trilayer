@@ -1,6 +1,7 @@
 import asyncio
 import os
 
+import logfire
 import typer
 from dotenv import load_dotenv
 from rich.console import Console
@@ -17,6 +18,9 @@ def run(topic: str = typer.Argument(..., help="Research topic to investigate."))
         typer.echo("Error: ANTHROPIC_API_KEY not set. Add it to .env or export it.", err=True)
         raise typer.Exit(code=1)
 
+    logfire.configure()
+    logfire.instrument_pydantic_ai()
+
     from trilayer.agents import SummarizeResult
     from trilayer.executor import Executor
     from trilayer.planner import Planner
@@ -24,15 +28,16 @@ def run(topic: str = typer.Argument(..., help="Research topic to investigate."))
     console = Console()
     console.print(f"[bold]Running pipeline for:[/bold] {topic}")
 
-    spec = Planner().plan(topic)
-    _, node_executions = asyncio.run(Executor().run(spec))
+    with logfire.span("trilayer.run", topic=topic):
+        spec = Planner().plan(topic)
+        _, node_executions = asyncio.run(Executor().run(spec))
 
-    result = SummarizeResult(**node_executions[-1].output)
+        result = SummarizeResult(**node_executions[-1].output)
 
-    console.print("\n[bold green]Summary[/bold green]")
-    console.print(result.summary)
-    console.print(f"\n[bold]Key themes:[/bold] {', '.join(result.key_themes)}")
-    console.print(f"[bold]Papers synthesized:[/bold] {result.paper_count}")
+        console.print("\n[bold green]Summary[/bold green]")
+        console.print(result.summary)
+        console.print(f"\n[bold]Key themes:[/bold] {', '.join(result.key_themes)}")
+        console.print(f"[bold]Papers synthesized:[/bold] {result.paper_count}")
 
 
 @app.command()
