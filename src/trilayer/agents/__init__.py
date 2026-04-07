@@ -9,7 +9,7 @@ from pydantic_ai import Agent
 from pydantic_ai.tools import RunContext
 
 
-MODEL = os.getenv("TRILAYER_MODEL", "anthropic:claude-sonnet-4-6")
+MODEL = os.getenv("TRILAYER_MODEL", "anthropic:claude-haiku-4-5")
 
 
 # --- Output models ---
@@ -48,7 +48,7 @@ class SummarizeResult(BaseModel):
 # --- Agents ---
 
 search_agent: Agent[None, SearchResult] = Agent(  # type: ignore[type-arg]
-    model="anthropic:claude-sonnet-4-6",
+    model=MODEL,
     output_type=SearchResult,
     system_prompt=(
         "You are a research assistant specializing in academic literature. "
