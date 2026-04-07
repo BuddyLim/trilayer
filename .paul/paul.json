@@ -7,8 +7,8 @@
     "status": "in_progress"
   },
   "phase": {
-    "number": 1,
-    "name": "three-layer-wiring",
+    "number": 2,
+    "name": "executor-adaptation",
     "status": "in_progress"
   },
   "loop": {
@@ -17,7 +17,7 @@
   },
   "timestamps": {
     "created_at": "2026-04-06T00:00:00Z",
-    "updated_at": "2026-04-06T00:00:00Z"
+    "updated_at": "2026-04-07T00:00:00Z"
   },
   "satellite": {
     "groom": true

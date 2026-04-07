@@ -21,16 +21,22 @@ def run(topic: str = typer.Argument(..., help="Research topic to investigate."))
     logfire.configure()
     logfire.instrument_pydantic_ai()
 
-    from trilayer.agents import SummarizeResult
+    from trilayer.agents import SummarizeResult, craft_node_prompts
     from trilayer.executor import Executor
     from trilayer.planner import Planner
 
     console = Console()
     console.print(f"[bold]Running pipeline for:[/bold] {topic}")
 
-    with logfire.span("trilayer.run", topic=topic):
+    async def _pipeline():
         spec = Planner().plan(topic)
-        _, node_executions = asyncio.run(Executor().run(spec))
+        await craft_node_prompts(spec)
+        if spec.persona:
+            console.print(f"[dim]Persona: {spec.persona}[/dim]")
+        return await Executor().run(spec)
+
+    with logfire.span("trilayer.run", topic=topic):
+        _, node_executions, mutations = asyncio.run(_pipeline())
 
         result = SummarizeResult(**node_executions[-1].output)
 
@@ -38,6 +44,8 @@ def run(topic: str = typer.Argument(..., help="Research topic to investigate."))
         console.print(result.summary)
         console.print(f"\n[bold]Key themes:[/bold] {', '.join(result.key_themes)}")
         console.print(f"[bold]Papers synthesized:[/bold] {result.paper_count}")
+        if mutations:
+            console.print(f"\n[bold yellow]Graph mutations:[/bold yellow] {len(mutations)} (run with inspect to view details)")
 
 
 @app.command()
